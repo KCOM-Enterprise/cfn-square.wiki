@@ -1,0 +1,21 @@
+Welcome to the cfn-square wiki!
+
+# Documentation
+
+cfn-square derives from cfn-sphere. The original decision to split from cfn-sphere was based on our need to introduce change set functionality. cfn-square documentation should be read in conjunction with the [original documentation](https://github.com/cfn-sphere/cfn-sphere/wiki). The documentation here will detail where cfn-square has diverged from cfn-sphere.
+
+# Change sets
+
+There are two commands to deal with change sets:
+
+## Create change set
+
+    cf create_change_set /tmp/cf/stacks.yml -y
+
+The output of the command is similar to `sync`, it will show the params being used, and print a table detailing the changes. The table correlates to what you would see in the AWS console if you viewed the change set. The last line of output is the ARN of the change set. Use this to execute the change set when ready.
+
+## Delete change set
+
+    cf execute_change_set arn:aws:cloudformation:eu-west-1:1234567890:changeSet/some-cf-stack/ecd5077f –y
+
+The above command executes a given change set. The argument passed should be the ARN of the change set, which is returned when creating a change set. The command will initiate the change set and then loop into stack updates as per the `sync` command. 
