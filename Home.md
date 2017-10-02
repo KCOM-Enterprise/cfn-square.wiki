@@ -14,7 +14,7 @@ There are two commands to deal with change sets:
 
 The output of the command is similar to `sync`, it will show the params being used, and print a table detailing the changes. The table correlates to what you would see in the AWS console if you viewed the change set. The last line of output is the ARN of the change set. Use this to execute the change set when ready.
 
-## Delete change set
+## Execute change set
 
     cf execute_change_set arn:aws:cloudformation:eu-west-1:1234567890:changeSet/some-cf-stack/ecd5077f –y
 
