@@ -26,22 +26,28 @@ The above command executes a given change set. The argument passed should be the
 Placeholders in cfn YAML are replaced with the parameters in the context YAML if either the -t (or --context) command line switch is supplied. The dry-run switch is added so that one can examine final transformed parameter output.
 
 company.yaml:
-`---`
-`company: acme`
+```
+---
+company: acme
+```
 
 dev.yaml
-`---`
-`env: dev`
+`
+---
+env: dev
+```
 
 dev01.yaml 
-`---`
-`include:`
-  `- company.yaml`
-  `- dev.yaml`
+```
+---
+include:
+  - company.yaml
+  - dev.yaml
 
-`meow: SomethingSomething`
-`woof: ThisIsaReplacement`
-`env_number: '01'`
+meow: SomethingSomething
+woof: ThisIsaReplacement
+env_number: '01'
+```
 
 stack.yaml:
 ```
