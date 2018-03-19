@@ -24,3 +24,65 @@ The above command executes a given change set. The argument passed should be the
   cf [sync|create_change_set] <standard parameters> [-t|--context] [-n|--dry_run] 
 
 Placeholders in cfn YAML are replaced with the parameters in the context YAML if either the -t (or --context) command line switch is supplied. The dry-run switch is added so that one can examine final transformed parameter output.
+
+company.yaml:
+`---`
+`company: acme`
+
+dev.yaml
+`---`
+`env: dev`
+
+dev01.yaml 
+`---`
+`include:`
+  `- company.yaml`
+  `- dev.yaml`
+
+`meow: SomethingSomething`
+`woof: ThisIsaReplacement`
+`env_number: '01'`
+
+stack.yaml:
+`region: eu-west-1`
+`stacks:`
+    `st[meow]-S3Bucket[woof]:`
+        `template-url: s3-bucket.template`
+        `timeout: 300`
+        `parameters:`
+           `pPurpose: 'purpose'`
+           `pProjectName: 'projectname'`
+           `pCompanyName: '[company]'`
+           `pEnvironmentName: '[env]'`
+           `pEnvironmentNumber: '[env_number]'`
+
+In this example, the context yaml (dev01.yaml) includes two other yaml files (company.yaml and dev.yaml) and the main CFN Square YAML (stack.yaml) is contains placeholder of [meow], [woof], [company], [env] and [env_number].
+
+To sync with context:
+`cf sync --context dev01.yaml stack.yaml -y`
+And the output:
+`+-----------------------+-------------+`
+`|       Parameter       |    Value    |`
+`+-----------------------+-------------+`
+`|      pCompanyName     |     acme    |`
+`|    pEnvironmentName   |     dev     |`
+`|   pEnvironmentNumber  |      01     |`
+`|     pErrorDocument    |  error.html |`
+`|     pIndexDocument    |  index.html |`
+`|   pLambdaFunctionArn  |             |`
+`|  pLambdaNotification  |    false    |`
+`| pLogBucketDestination |             |`
+`|     pLogFilePrefix    |             |`
+`|   pNotificationEvent  |             |`
+`|   pObjectExpiration   |             |`
+`|   pObjectTransition   |             |`
+`|      pProjectName     | projectname |`
+`|        pPurpose       |   purpose   |`
+`|       pS3Logging      |    false    |`
+`|    pSnsNotification   |    false    |`
+`|      pSnsTopicArn     |             |`
+`|    pSqsNotification   |    false    |`
+`|      pSqsQueueArn     |             |`
+`|   pVersioningStatus   |             |`
+`| pWebsiteConfiguration |     true    |`
+`+-----------------------+-------------+`
