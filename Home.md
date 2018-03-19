@@ -64,7 +64,7 @@ stacks:
            pEnvironmentNumber: '[env_number]'
 ```
 
-In this example, the context yaml (dev01.yaml) includes two other yaml files (company.yaml and dev.yaml) and the main CFN Square YAML (stack.yaml) is contains placeholder of [meow], [woof], [company], [env] and [env_number].
+In this example, the context yaml (`dev01.yaml`) includes two other yaml files (`company.yaml` and `dev.yaml`) and the main CFN Square YAML (`stack.yaml`) is contains placeholder of `[meow]`, `[woof]`, `[company]`, `[env]` and `[env_number]`.
 
 To sync with context:
 
