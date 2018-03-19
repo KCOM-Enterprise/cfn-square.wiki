@@ -19,3 +19,8 @@ The output of the command is similar to `sync`, it will show the params being us
     cf execute_change_set arn:aws:cloudformation:eu-west-1:1234567890:changeSet/some-cf-stack/ecd5077f –y
 
 The above command executes a given change set. The argument passed should be the ARN of the change set, which is returned when creating a change set. The command will initiate the change set and then loop into stack updates as per the `sync` command. 
+
+## Transform
+  cf [sync|create_change_set] <standard parameters> [-t|--context] [-n|--dry_run] 
+
+Placeholders in cfn YAML are replaced with the parameters in the context YAML if either the -t (or --context) command line switch is supplied. The dry-run switch is added so that one can examine final transformed parameter output.
