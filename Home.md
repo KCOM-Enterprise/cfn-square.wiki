@@ -78,23 +78,7 @@ And the output:
 |      pCompanyName     |     acme    |
 |    pEnvironmentName   |     dev     |
 |   pEnvironmentNumber  |      01     |
-|     pErrorDocument    |  error.html |
-|     pIndexDocument    |  index.html |
-|   pLambdaFunctionArn  |             |
-|  pLambdaNotification  |    false    |
-| pLogBucketDestination |             |
-|     pLogFilePrefix    |             |
-|   pNotificationEvent  |             |
-|   pObjectExpiration   |             |
-|   pObjectTransition   |             |
 |      pProjectName     | projectname |
 |        pPurpose       |   purpose   |
-|       pS3Logging      |    false    |
-|    pSnsNotification   |    false    |
-|      pSnsTopicArn     |             |
-|    pSqsNotification   |    false    |
-|      pSqsQueueArn     |             |
-|   pVersioningStatus   |             |
-| pWebsiteConfiguration |     true    |
 +-----------------------+-------------+
 ```
