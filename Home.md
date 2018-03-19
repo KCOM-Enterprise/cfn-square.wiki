@@ -61,7 +61,8 @@ In this example, the context yaml (dev01.yaml) includes two other yaml files (co
 To sync with context:
 `cf sync --context dev01.yaml stack.yaml -y`
 And the output:
-```+-----------------------+-------------+
+```
++-----------------------+-------------+
 |       Parameter       |    Value    |
 +-----------------------+-------------+
 |      pCompanyName     |     acme    |
@@ -86,3 +87,4 @@ And the output:
 |   pVersioningStatus   |             |
 | pWebsiteConfiguration |     true    |
 +-----------------------+-------------+
+```
