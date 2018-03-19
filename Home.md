@@ -32,7 +32,7 @@ company: acme
 ```
 
 dev.yaml
-`
+```
 ---
 env: dev
 ```
