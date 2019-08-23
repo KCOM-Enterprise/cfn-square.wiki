@@ -4,6 +4,24 @@ Welcome to the cfn-square wiki!
 
 cfn-square derives from cfn-sphere. The original decision to split from cfn-sphere was based on our need to introduce change set functionality. cfn-square documentation should be read in conjunction with the [original documentation](https://github.com/cfn-sphere/cfn-sphere/wiki). The documentation here will detail where cfn-square has diverged from cfn-sphere.
 
+# `--profile` flag
+
+You can pass the `--profile` flag rather than use roleshell/awsume/etc.
+
+# SAM templates
+
+[Serverless Application Model](https://aws.amazon.com/serverless/sam/) templates are supported. This uses [`aws cloudformation package`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html) to upload artifacts before updating stacks - artifacts such as Lambda code, API Gateway definitions, etc.
+
+```yaml
+region: eu-west-1
+package-bucket: my-artifacts-bucket # New config value
+stacks:
+    stTestSam-AppTest1:
+        # Package bucket can also be overridden per stack, e.g:
+        # package-bucket: my-apptest1-artifacts
+        template-url: apps/test1/template.yaml # A test app created with `sam init -o apps -n test1`
+```
+
 # Change sets
 
 There are two commands to deal with change sets:
